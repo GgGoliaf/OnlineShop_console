@@ -33,6 +33,8 @@
             label1 = new Label();
             splitter1 = new Splitter();
             panelProduct = new Panel();
+            buttonPrice = new Button();
+            buttonName = new Button();
             buttonOpenCart = new Button();
             buttonAddToCart = new Button();
             labelDescription = new Label();
@@ -84,6 +86,8 @@
             // panelProduct
             // 
             panelProduct.BackColor = SystemColors.ControlLight;
+            panelProduct.Controls.Add(buttonPrice);
+            panelProduct.Controls.Add(buttonName);
             panelProduct.Controls.Add(buttonOpenCart);
             panelProduct.Controls.Add(buttonAddToCart);
             panelProduct.Controls.Add(labelDescription);
@@ -94,6 +98,26 @@
             panelProduct.Name = "panelProduct";
             panelProduct.Size = new Size(542, 450);
             panelProduct.TabIndex = 2;
+            // 
+            // buttonPrice
+            // 
+            buttonPrice.Location = new Point(137, 329);
+            buttonPrice.Name = "buttonPrice";
+            buttonPrice.Size = new Size(88, 88);
+            buttonPrice.TabIndex = 7;
+            buttonPrice.Text = "Сортировать по цене";
+            buttonPrice.UseVisualStyleBackColor = true;
+            buttonPrice.Click += buttonPrice_Click;
+            // 
+            // buttonName
+            // 
+            buttonName.Location = new Point(21, 329);
+            buttonName.Name = "buttonName";
+            buttonName.Size = new Size(88, 88);
+            buttonName.TabIndex = 6;
+            buttonName.Text = "Сортировать по имени";
+            buttonName.UseVisualStyleBackColor = true;
+            buttonName.Click += buttonName_Click;
             // 
             // buttonOpenCart
             // 
@@ -178,5 +202,7 @@
         private Label labelDescription;
         private Button buttonOpenCart;
         private Button buttonAddToCart;
+        private Button buttonPrice;
+        private Button buttonName;
     }
 }

@@ -21,8 +21,9 @@ namespace WinFormOnlineShop_2026
 
         void ShowCatalog()
         {
+            listBoxCatalog.Items.Clear();
             int i = 0;
-            foreach (Product product in catalog.getAll())
+            foreach (Product product in catalog)
                 listBoxCatalog.Items.Add($"{++i} {product}");
         }
 
@@ -90,6 +91,20 @@ namespace WinFormOnlineShop_2026
         {
             FormCart cartForm = new FormCart(mainCart);
             cartForm.ShowDialog();
+        }
+
+        private void buttonName_Click(object sender, EventArgs e)
+        {
+            catalog.SortName();
+            ShowCatalog();
+            listBoxCatalog.SelectedIndex = 0;
+        }
+
+        private void buttonPrice_Click(object sender, EventArgs e)
+        {
+            catalog.SortPrice();
+            ShowCatalog();
+            listBoxCatalog.SelectedIndex = 0;
         }
     }
 }
